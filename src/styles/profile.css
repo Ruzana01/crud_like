@@ -1,0 +1,13 @@
+* {
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+h2 {
+  margin: 17px 36px; /* Отступ снизу у заголовка */
+}
+
+p {
+  margin: 10px 36px; /* Отступ сверху у параграфа */
+}

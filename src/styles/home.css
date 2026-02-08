@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-ExtraBold.ttf");
+    font-weight: 800;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Regular.ttf");
+    font-weight: 400;
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    color: white;
+    font-size: 16px;
+}
+
+.home h2 {
+    text-align: center;
+}
+
+
+/* В файле home.css или в глобальном стиле */
+body.light {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+body.dark {
+    background-color: #3B0E25;
+    color: #ffffff;
+}
+
+/* Стили для header в разных темах */
+body.light .header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ccc;
+}
+
+body.dark .header {
+    background-color: #3B0E25;
+    border-bottom: 1px solid #444;
+}
+
+body.light .footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #ccc;
+}
+
+body.dark .footer {
+    background-color: #3B0E25;
+    border-top: 1px solid #444;
+}
+
+/* Стили для кнопки темы */
+.theme-btn{
+    margin-right: 36px;
+    height: 50px;
+    width: 170px;
+    border-radius: 10px;
+    transition: .2s linear;
+}
+
+body.light .theme-btn {
+    background-color: #3C82F8;
+    color: #fff;
+    border: 1px solid #3C82F8;
+}
+
+.theme-btn:hover {
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #3C82F8;
+}
+
+body.dark .theme-btn {
+    background-color: #64183F;
+    color: #fff;
+    border: 1px solid #64183F;
+}
+
+body.dark .theme-btn:hover{
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #c2a0ad;
+}
+
+/* Стили для ссылок */
+body.light a {
+    color: #0066cc;
+}
+
+body.light a:hover{
+    color: #023a72;
+}
+
+
+body.dark a {
+    color: #F7D9E9;
+}
+
+body.dark a:hover{
+    color: #9e185f;
+}
+

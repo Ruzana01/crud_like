@@ -1,0 +1,16 @@
+body.light{
+    background-color: #ffffff;
+    color: #000000;
+}
+
+body.dark{
+    background-color: #3B0E25;
+    color: #ffffff;
+}
+
+.container {
+    width: 100%;
+} 
+
+
+
