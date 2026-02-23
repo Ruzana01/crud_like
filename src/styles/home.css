@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-@font-face {
+/* @font-face {
     font-family: "Poppins";
     src: url("fonts/Poppins-ExtraBold.ttf");
     font-weight: 800;
@@ -14,10 +14,10 @@
     font-family: "Poppins";
     src: url("fonts/Poppins-Regular.ttf");
     font-weight: 400;
-}
+} */
 
 body{
-    font-family: "Poppins", sans-serif;
+    font-family: Arial, sans-serif;
     font-weight: 400;
     color: white;
     font-size: 16px;
