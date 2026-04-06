@@ -2,382 +2,565 @@
 
 /* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
 .books-container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 /* ===== ЗАГОЛОВКИ ===== */
 .books-container h2 {
-  margin: 0 0 20px 0;
-  font-size: 24px;
-  text-align: center;
-  padding-bottom: 8px;
-  border-bottom: 2px solid;
-  display: inline-block;
+    margin: 0 0 20px 0;
+    font-size: 24px;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+    display: inline-block;
 }
 
 body.light .books-container h2 {
-  border-color: #3C82F8;
+    border-color: #3C82F8;
 }
 
 body.dark .books-container h2 {
-  border-color: #F7D9E9;
+    border-color: #F7D9E9;
 }
 
 /* ===== ФОРМА ДОБАВЛЕНИЯ ===== */
 .add-form {
-  width: 380px;
-  margin: 0 auto 30px auto;
-  padding: 20px 25px;
-  border-radius: 20px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    width: 380px;
+    margin: 0 auto 30px auto;
+    padding: 20px 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 body.light .add-form {
-  background: #f5f7fa;
-  border: 1px solid #eaeaea;
+    background: #f5f7fa;
+    border: 1px solid #eaeaea;
 }
 
 body.dark .add-form {
-  background: #4A1A32;
-  border: 1px solid #5E2A42;
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
 }
 
 .add-form h3 {
-  margin: 0 0 15px 0;
-  font-size: 18px;
-  text-align: center;
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    text-align: center;
 }
 
 .form-input {
-  width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  border: 1px solid;
-  font-family: inherit;
-  box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    border: 1px solid;
+    font-family: inherit;
+    box-sizing: border-box;
 }
 
 body.light .form-input {
-  background: white;
-  border-color: #ddd;
-  color: #333;
+    background: white;
+    border-color: #ddd;
+    color: #333;
 }
 
 body.dark .form-input {
-  background: #3B0E25;
-  border-color: #5E2A42;
-  color: white;
+    background: #3B0E25;
+    border-color: #5E2A42;
+    color: white;
 }
 
 .submit-btn {
-  width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 body.light .submit-btn {
-  background: #3C82F8;
-  color: white;
+    background: #3C82F8;
+    color: white;
 }
 
 body.dark .submit-btn {
-  background: #F7D9E9;
-  color: #3B0E25;
+    background: #F7D9E9;
+    color: #3B0E25;
 }
 
 .submit-btn:hover {
-  opacity: 0.9;
-  transform: scale(0.98);
+    opacity: 0.9;
+    transform: scale(0.98);
 }
 
 /* ===== СЕТКА КАРТОЧЕК ===== */
 .instruments-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin: 20px 0;
-  width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    width: 100%;
 }
 
 /* ===== КАРТОЧКА КНИГИ ===== */
 .instrument-card {
-  width: 240px;
-  padding: 15px;
-  border-radius: 16px;
-  transition: transform 0.2s;
+    width: 240px;
+    padding: 15px;
+    border-radius: 16px;
+    transition: transform 0.2s;
 }
 
 body.light .instrument-card {
-  background: white;
-  border: 1px solid #eee;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    background: white;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 body.dark .instrument-card {
-  background: #4A1A32;
-  border: 1px solid #5E2A42;
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
 }
 
 .instrument-card:hover {
-  transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
 .instrument-card h3 {
-  margin: 0 0 6px 0;
-  font-size: 16px;
-  font-weight: 600;
-  text-align: center;
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
 }
 
 .type {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 11px;
-  margin: 0 auto 8px auto;
-  display: table;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 0 auto 8px auto;
+    display: table;
 }
 
 body.light .type {
-  background: #e6f0ff;
-  color: #3C82F8;
+    background: #e6f0ff;
+    color: #3C82F8;
 }
 
 body.dark .type {
-  background: #6A2A44;
-  color: #F7D9E9;
+    background: #6A2A44;
+    color: #F7D9E9;
 }
 
 .instrument-card p {
-  margin: 0 0 8px 0 !important;
-  font-size: 12px;
-  line-height: 1.4;
-  opacity: 0.8;
-  text-align: center;
+    margin: 0 0 8px 0 !important;
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0.8;
+    text-align: center;
 }
 
 .price {
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0 0 10px 0 !important;
-  text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 10px 0 !important;
+    text-align: center;
 }
 
 body.light .price {
-  color: #3C82F8;
+    color: #3C82F8;
 }
 
 body.dark .price {
-  color: #F7D9E9;
+    color: #F7D9E9;
 }
 
 .footer {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
 }
 
-.details-btn, .delete-btn {
-  flex: 1;
-  padding: 6px 0;
-  border: none;
-  border-radius: 8px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: 0.2s;
-  max-width: 100px;
+.details-btn,
+.delete-btn {
+    flex: 1;
+    padding: 6px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    max-width: 100px;
 }
 
 .details-btn {
-  background: #3C82F8;
-  color: white;
+    background: #3C82F8;
+    color: white;
 }
 
 .delete-btn {
-  background: #f87171;
-  color: white;
+    background: #f87171;
+    color: white;
 }
 
-.details-btn:hover, .delete-btn:hover {
-  opacity: 0.8;
+.details-btn:hover,
+.delete-btn:hover {
+    opacity: 0.8;
 }
 
 /* ===== ДЕТАЛЬНАЯ СТРАНИЦА ===== */
 .hobby-detail {
-  width: 380px;
-  margin: 20px auto;
-  padding: 20px 25px;  /* Уменьшила верхний отступ */
-  border-radius: 24px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-  display: flex;
-  flex-direction: column;
+    width: 380px;
+    margin: 20px auto;
+    padding: 20px 25px;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
 }
 
 body.light .hobby-detail {
-  background: white;
-  border: 1px solid #eee;
+    background: white;
+    border: 1px solid #eee;
 }
 
 body.dark .hobby-detail {
-  background: #4A1A32;
-  border: 1px solid #5E2A42;
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
 }
 
 /* ===== КНОПКА НАЗАД ВНУТРИ ФОРМЫ ===== */
 .hobby-detail .back-btn-small {
-  align-self: flex-start;  /* Прижимаем к левому краю */
-  margin-bottom: 10px;
-  margin-top: 0;
+    align-self: flex-start;
+    margin-bottom: 10px;
+    margin-top: 0;
 }
 
-/* Заголовок после кнопки */
 .hobby-detail h1 {
-  margin: 20px 0 15px 0;
-  font-size: 22px;
-  text-align: center;
+    margin: 20px 0 15px 0;
+    font-size: 22px;
+    text-align: center;
 }
 
 .hobby-detail .meta {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .hobby-detail .type {
-  font-size: 12px;
-  padding: 4px 12px;
-  margin: 0;
-  display: inline-block;
+    font-size: 12px;
+    padding: 4px 12px;
+    margin: 0;
+    display: inline-block;
 }
 
 .hobby-detail .price {
-  font-size: 16px;
-  margin: 0 !important;
+    font-size: 16px;
+    margin: 0 !important;
 }
 
 .hobby-detail .content {
-  line-height: 1.6;
+    line-height: 1.6;
 }
 
 .hobby-detail h3 {
-  margin: 20px 0 8px 0;
-  font-size: 16px;
-  border-left: 3px solid;
-  padding-left: 10px;
-  text-align: left;
+    margin: 20px 0 8px 0;
+    font-size: 16px;
+    border-left: 3px solid;
+    padding-left: 10px;
+    text-align: left;
 }
 
 body.light .hobby-detail h3 {
-  border-color: #3C82F8;
+    border-color: #3C82F8;
 }
 
 body.dark .hobby-detail h3 {
-  border-color: #F7D9E9;
+    border-color: #F7D9E9;
 }
 
 .hobby-detail p {
-  margin: 0 0 15px 0 !important;
-  font-size: 14px;
-  opacity: 0.9;
-  text-align: left;
+    margin: 0 0 15px 0 !important;
+    font-size: 14px;
+    opacity: 0.9;
+    text-align: left;
 }
 
 /* ===== КНОПКА НАЗАД (ОБЩИЕ СТИЛИ) ===== */
 .back-btn-small {
-  padding: 3px 15px;
-  border: none;
-  border-radius: 30px;
-  font-size: 12px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  transition: 0.2s;
+    padding: 3px 15px;
+    border: none;
+    border-radius: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
 }
 
 body.light .back-btn-small {
-  background: #f0f0f0;
-  color: #333;
-  border: 1px solid #ddd;
+    background: #f0f0f0;
+    color: #333;
+    border: 1px solid #ddd;
 }
 
 body.dark .back-btn-small {
-  background: #3B0E25;
-  color: white;
-  border: 1px solid #5E2A42;
+    background: #3B0E25;
+    color: white;
+    border: 1px solid #5E2A42;
 }
 
 .back-btn-small:hover {
-  opacity: 0.8;
-  padding-left: 12px;
-  transform: translateX(-2px);
+    opacity: 0.8;
+    padding-left: 12px;
+    transform: translateX(-2px);
 }
 
 /* ===== КНОПКИ РЕДАКТИРОВАНИЯ ===== */
 .edit-btn {
-  width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 20px;
-  margin-top: 15px;
-  cursor: pointer;
-  font-size: 14px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 14px;
 }
 
 body.light .edit-btn {
-  background: #3C82F8;
-  color: white;
+    background: #3C82F8;
+    color: white;
 }
 
 body.dark .edit-btn {
-  background: #F7D9E9;
-  color: #3B0E25;
+    background: #F7D9E9;
+    color: #3B0E25;
 }
 
 .button-group {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
 }
 
-.save-btn, .cancel-btn {
-  flex: 1;
-  padding: 8px;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 13px;
+.save-btn,
+.cancel-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
 }
 
 .save-btn {
-  background: #4CAF50;
-  color: white;
+    background: #4CAF50;
+    color: white;
 }
 
 .cancel-btn {
-  background: #9ca3af;
-  color: white;
+    background: #9ca3af;
+    color: white;
 }
 
 /* ===== ЗАГРУЗКА ===== */
 .loading-state {
-  text-align: center;
-  padding: 30px;
-  font-size: 14px;
-  opacity: 0.7;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ===== СТИЛИ АВТОРИЗАЦИИ ===== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 200px);
+    padding: 40px 20px;
+}
+
+.auth-card {
+    width: 400px;
+    max-width: 100%;
+    padding: 40px 35px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+body.light .auth-card {
+    background: white;
+    border: 1px solid #eee;
+}
+
+body.dark .auth-card {
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
+}
+
+.auth-card h2 {
+    margin: 0 0 25px 0;
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
+}
+
+body.light .auth-card h2 {
+    color: #333;
+}
+
+body.dark .auth-card h2 {
+    color: #F7D9E9;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    border: 1px solid;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+
+body.light .auth-input {
+    background: #f8f9fa;
+    border-color: #e0e0e0;
+    color: #333;
+}
+
+body.dark .auth-input {
+    background: #3B0E25;
+    border-color: #5E2A42;
+    color: white;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: #3C82F8;
+    box-shadow: 0 0 0 3px rgba(60, 130, 248, 0.1);
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #3C82F8;
+    color: white;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+.auth-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.auth-error {
+    color: #f87171;
+    font-size: 13px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(248, 113, 113, 0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid;
+    font-size: 14px;
+}
+
+body.light .auth-footer {
+    border-color: #eee;
+    color: #666;
+}
+
+body.dark .auth-footer {
+    border-color: #5E2A42;
+    color: #c0a0b0;
+}
+
+.auth-footer a {
+    color: #3C82F8;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+body.dark .auth-footer a {
+    color: #F7D9E9;
+}
+
+/* ===== АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ ===== */
+@media (max-width: 500px) {
+    .books-container {
+        padding: 15px;
+    }
+
+    .add-form,
+    .hobby-detail,
+    .auth-card {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .instrument-card {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .details-btn,
+    .delete-btn {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .auth-container {
+        padding: 20px;
+        min-height: calc(100vh - 150px);
+    }
 }
