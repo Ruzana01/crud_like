@@ -1,5 +1,5 @@
-// pages/Profile.jsx
 import { useSelector } from "react-redux";
+import "../styles/profile.css";
 
 const Profile = () => {
     const { user, isAuthenticated } = useSelector(state => state.auth || { user: null, isAuthenticated: false });

@@ -1,8 +1,9 @@
-// components/Register.jsx
+
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { register, clearError } from "../features/auth/authSlice";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import "../styles/books.css"; // Подключаем стили
 
 const Register = () => {
   const dispatch = useDispatch();
@@ -30,6 +31,12 @@ const Register = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     
+    // Проверки
+    if (!formData.username || !formData.email || !formData.password || !formData.confirmPassword) {
+      setLocalError("Пожалуйста, заполните все поля");
+      return;
+    }
+    
     if (formData.password !== formData.confirmPassword) {
       setLocalError("Пароли не совпадают");
       return;
@@ -40,13 +47,18 @@ const Register = () => {
       return;
     }
     
+    if (!formData.email.includes('@')) {
+      setLocalError("Введите корректный email");
+      return;
+    }
+    
     dispatch(register({
       username: formData.username,
       email: formData.email,
       password: formData.password
     })).then((result) => {
       if (result.meta.requestStatus === 'fulfilled') {
-        navigate("/");
+        navigate("/profile"); // После регистрации на профиль
       }
     });
   };
@@ -55,6 +67,7 @@ const Register = () => {
     <div className="auth-container">
       <div className="auth-card">
         <h2>Регистрация</h2>
+        
         <form onSubmit={handleSubmit}>
           <input
             type="text"
@@ -65,6 +78,7 @@ const Register = () => {
             className="auth-input"
             required
           />
+          
           <input
             type="email"
             name="email"
@@ -74,15 +88,17 @@ const Register = () => {
             className="auth-input"
             required
           />
+          
           <input
             type="password"
             name="password"
-            placeholder="Пароль"
+            placeholder="Пароль (минимум 4 символа)"
             value={formData.password}
             onChange={handleChange}
             className="auth-input"
             required
           />
+          
           <input
             type="password"
             name="confirmPassword"
@@ -92,15 +108,22 @@ const Register = () => {
             className="auth-input"
             required
           />
+          
           {(error || localError) && (
             <div className="auth-error">{error || localError}</div>
           )}
-          <button type="submit" className="auth-btn">
+          
+          <button 
+            type="submit" 
+            className="auth-btn"
+            disabled={status === "loading"}
+          >
             {status === "loading" ? "Регистрация..." : "Зарегистрироваться"}
           </button>
         </form>
+        
         <p className="auth-footer">
-          Уже есть аккаунт? <a href="/login">Войти</a>
+          Уже есть аккаунт? <Link to="/login">Войти</Link>
         </p>
       </div>
     </div>

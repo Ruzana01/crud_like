@@ -223,3 +223,226 @@ body.dark .stat-number {
         gap: 5px;
     }
 }
+
+/* styles/profile.css - добавь в конец */
+
+/* ===== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ПРОФИЛЯ ===== */
+.profile-container {
+    min-height: calc(100vh - 200px);
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-card {
+    max-width: 550px;
+    width: 100%;
+    padding: 40px 35px;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+body.light .profile-card {
+    background: white;
+    border: 1px solid #eee;
+}
+
+body.dark .profile-card {
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
+}
+
+/* АВАТАР */
+.profile-avatar {
+    margin-bottom: 20px;
+}
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.light .avatar-circle {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+body.dark .avatar-circle {
+    background: linear-gradient(135deg, #F7D9E9 0%, #9e185f 100%);
+    color: #3B0E25;
+}
+
+/* ЗАГОЛОВОК */
+.profile-card h2 {
+    margin: 15px 0 25px 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+body.light .profile-card h2 {
+    color: #333;
+}
+
+body.dark .profile-card h2 {
+    color: #F7D9E9;
+}
+
+/* ИНФОРМАЦИЯ */
+.profile-info {
+    text-align: left;
+    margin: 25px 0;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.light .info-row {
+    border-color: #eee;
+}
+
+body.dark .info-row {
+    border-color: #5E2A42;
+}
+
+.info-label {
+    font-weight: 600;
+    font-size: 15px;
+    opacity: 0.8;
+}
+
+.info-value {
+    font-weight: 500;
+    font-size: 15px;
+}
+
+body.light .info-value {
+    color: #555;
+}
+
+body.dark .info-value {
+    color: #e0c0d0;
+}
+
+/* КНОПКИ */
+.profile-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.profile-login-btn,
+.profile-register-btn {
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.profile-login-btn {
+    background: #3C82F8;
+    color: white;
+    border: none;
+}
+
+.profile-register-btn {
+    background: transparent;
+    border: 2px solid #3C82F8;
+    color: #3C82F8;
+}
+
+body.dark .profile-register-btn {
+    border-color: #F7D9E9;
+    color: #F7D9E9;
+}
+
+.profile-login-btn:hover,
+.profile-register-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* СТАТИСТИКА */
+.profile-stats {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid;
+}
+
+body.light .profile-stats {
+    border-color: #eee;
+}
+
+body.dark .profile-stats {
+    border-color: #5E2A42;
+}
+
+.profile-stats h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    padding: 18px 12px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+body.light .stat-card {
+    background: #f8f9fa;
+}
+
+body.dark .stat-card {
+    background: #3B0E25;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+body.light .stat-number {
+    color: #3C82F8;
+}
+
+body.dark .stat-number {
+    color: #F7D9E9;
+}
+
+.stat-label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+

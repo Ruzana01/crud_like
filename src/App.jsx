@@ -8,6 +8,8 @@ import InstrumentsList from "./pages/InstrumentsList_temp.jsx";
 import InstrumentDetail from "./pages/InstrumentDetail_temp.jsx";
 import Login from "./components/Login";
 import Register from "./components/Register";
+import TodosList from "./pages/TodosList";     
+import TodoDetail from "./pages/TodoDetail";    
 
 function App() {
   return (
@@ -21,6 +23,10 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        
+      
+        <Route path="/todos" element={<TodosList />} />
+        <Route path="/todos/:id" element={<TodoDetail />} />
       </Routes>
       
       <Footer />

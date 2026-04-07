@@ -1,6 +1,4 @@
-/* styles/books.css - ВСЁ ПО ЦЕНТРУ, КОМПАКТНО */
 
-/* ===== ОСНОВНОЙ КОНТЕЙНЕР ===== */
 .books-container {
     max-width: 800px;
     margin: 0 auto;
@@ -10,7 +8,7 @@
     align-items: center;
 }
 
-/* ===== ЗАГОЛОВКИ ===== */
+
 .books-container h2 {
     margin: 0 0 20px 0;
     font-size: 24px;
@@ -563,4 +561,211 @@ body.dark .auth-footer a {
         padding: 20px;
         min-height: calc(100vh - 150px);
     }
+}
+
+/* ===== СТИЛИ ДЛЯ TODO ===== */
+.todos-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.todos-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Форма добавления */
+.todo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+body.light .todo-form {
+    background: #f5f7fa;
+}
+
+body.dark .todo-form {
+    background: #4A1A32;
+}
+
+.todo-input {
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    border: 1px solid;
+    font-family: inherit;
+}
+
+body.light .todo-input {
+    background: white;
+    border-color: #ddd;
+}
+
+body.dark .todo-input {
+    background: #3B0E25;
+    border-color: #5E2A42;
+    color: white;
+}
+
+.todo-btn {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #3C82F8;
+    color: white;
+}
+
+/* Список задач */
+.todos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 16px;
+    transition: 0.2s;
+}
+
+body.light .todo-item {
+    background: white;
+    border: 1px solid #eee;
+}
+
+body.dark .todo-item {
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
+}
+
+.todo-item.completed .todo-title {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.todo-checkbox {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-title {
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    color: inherit;
+}
+
+.todo-description {
+    font-size: 13px;
+    opacity: 0.7;
+    margin: 5px 0 0 0;
+}
+
+.todo-date {
+    font-size: 11px;
+    opacity: 0.5;
+    display: block;
+    margin-top: 5px;
+}
+
+.todo-delete {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+.todo-delete:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.empty-list {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.6;
+}
+
+/* Детальная страница */
+.todo-detail-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.todo-detail-card {
+    padding: 30px;
+    border-radius: 24px;
+}
+
+body.light .todo-detail-card {
+    background: white;
+    border: 1px solid #eee;
+}
+
+body.dark .todo-detail-card {
+    background: #4A1A32;
+    border: 1px solid #5E2A42;
+}
+
+.todo-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.todo-detail-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.status-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #f0f0f0;
+}
+
+.status-btn.completed {
+    background: #4CAF50;
+    color: white;
+}
+
+.todo-detail-info {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+.todo-description-full {
+    background: rgba(0,0,0,0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+body.dark .todo-description-full {
+    background: #3B0E25;
 }

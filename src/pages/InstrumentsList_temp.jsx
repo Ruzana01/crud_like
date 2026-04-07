@@ -147,7 +147,7 @@ const InstrumentsList = () => {
 
   return (
     <div className="container">
-      <h2>Мои любимые книги</h2>
+      <h2> My book</h2>
       
       {/* ФОРМА ДОБАВЛЕНИЯ НОВОЙ КНИГИ */}
       <div className="add-form">

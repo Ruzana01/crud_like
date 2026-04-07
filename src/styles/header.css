@@ -182,35 +182,3 @@ body.dark .theme-btn {
     transform: scale(0.95);
 }
 
-/* ===== АДАПТАЦИЯ ===== */
-@media (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        text-align: center;
-        padding: 15px 20px;
-    }
-    
-    .nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-    }
-    
-    .header-actions {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    .header-actions {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .auth-link, .logout-btn, .theme-btn {
-        width: 100%;
-        text-align: center;
-    }
-}

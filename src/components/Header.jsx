@@ -1,4 +1,4 @@
-// components/Header.jsx
+
 import { useDispatch, useSelector } from "react-redux";
 import { toggleTheme } from "../features/ui/uiSlice";
 import { logout } from "../features/auth/authSlice";
@@ -20,12 +20,13 @@ const Header = () => {
         <header className="header"> 
             <div className="header-inner container">
                 <div className="logo">
-                    ABOUT ME   {/* 👈 Убрали Link, оставили просто текст */}
+                    ABOUT ME   
                 </div>
 
                 <nav className="nav">
                     <Link to="/">Главная</Link>
                     <Link to="/instruments">Мои книги</Link>
+                    <Link to="/todos">Todo список</Link>
                     <Link to="/profile">Профиль</Link>
                 </nav>
 
