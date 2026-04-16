@@ -82,22 +82,23 @@
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchInstruments, createInstrument, deleteInstrument } from "../features/instruments/instrumentsSlice";
+import { fetchInstruments, createInstrument, deleteInstrument, toggleLike, toggleFavorite, addRating } from "../features/instruments/instrumentsSlice";
 import { useNavigate } from "react-router-dom";
-import "../styles/books.css";
 
 const InstrumentsList = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { items, status, error } = useSelector(state => state.instruments);
+  const { items, status, error, favorites } = useSelector(state => state.instruments);
   
-  // Состояние для формы добавления
   const [form, setForm] = useState({
     name: "",
     type: "",
     description: "",
-    price: ""
+    // price: ""
   });
+  
+  const [ratingModal, setRatingModal] = useState({ show: false, id: null });
+  const [selectedRating, setSelectedRating] = useState(0);
 
   useEffect(() => {
     dispatch(fetchInstruments());
@@ -112,71 +113,70 @@ const InstrumentsList = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
-    // Проверка, что поля заполнены
-    if (!form.name || !form.type) {
+    if (!form.name || !form.type || !form.description || !form.price) {
       alert("Пожалуйста, заполните все поля");
       return;
     }
-
     dispatch(createInstrument({
       name: form.name,
       type: form.type,
       description: form.description,
-      price: Number(form.price)
+      // price: Number(form.price)
     }));
-
-    // Очистка формы
-    setForm({
-      name: "",
-      type: "",
-      description: "",
-      price: ""
-    });
+    setForm({ name: "", type: "", description: ""});
   };
 
   const handleDelete = (id, e) => {
-    e.stopPropagation(); // Чтобы не сработал переход на детали
-    if (window.confirm("Вы уверены, что хотите удалить эту книгу?")) {
+    e.stopPropagation();
+    if (window.confirm("Вы уверены?")) {
       dispatch(deleteInstrument(id));
     }
+  };
+
+  const handleLike = (id, e) => {
+    e.stopPropagation();
+    dispatch(toggleLike(id));
+  };
+
+  const handleFavorite = (id, e) => {
+    e.stopPropagation();
+    dispatch(toggleFavorite(id));
+  };
+
+  const handleRating = (id, e) => {
+    e.stopPropagation();
+    setRatingModal({ show: true, id });
+  };
+
+  const submitRating = () => {
+    if (selectedRating > 0) {
+      dispatch(addRating({ id: ratingModal.id, rating: selectedRating }));
+      setRatingModal({ show: false, id: null });
+      setSelectedRating(0);
+    }
+  };
+
+  // Рендер звёзд для средней оценки
+  const renderStars = (rating) => {
+    const fullStars = Math.floor(rating);
+    const emptyStars = 5 - fullStars;
+    return "★".repeat(fullStars) + "☆".repeat(emptyStars);
   };
 
   if (status === "idle" || status === "loading") return <p>Загружаю мои увлечения...</p>;
   if (error) return <p>Ошибка: {error}</p>;
 
   return (
-    <div className="container">
-      <h2> My book</h2>
+    <div className="books-container">
+      <h2>Мои любимые книги</h2>
       
-      {/* ФОРМА ДОБАВЛЕНИЯ НОВОЙ КНИГИ */}
+      {/* ФОРМА ДОБАВЛЕНИЯ */}
       <div className="add-form">
         <h3>Добавить новую книгу</h3>
         <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Название книги"
-            value={form.name}
-            onChange={handleChange}
-            className="form-input"
-          />
-          <input
-            type="text"
-            name="type"
-            placeholder="Автор"
-            value={form.type}
-            onChange={handleChange}
-            className="form-input"
-          />
-          <textarea
-            name="description"
-            placeholder="Описание"
-            value={form.description}
-            onChange={handleChange}
-            className="form-input"
-            rows="3"
-          />
+          <input type="text" name="name" placeholder="Название книги" value={form.name} onChange={handleChange} className="form-input" required />
+          <input type="text" name="type" placeholder="Автор" value={form.type} onChange={handleChange} className="form-input" required />
+          <textarea name="description" placeholder="Описание" value={form.description} onChange={handleChange} className="form-input" rows="3" required />
           <button type="submit" className="submit-btn">Добавить книгу</button>
         </form>
       </div>
@@ -184,27 +184,55 @@ const InstrumentsList = () => {
       {/* СПИСОК КНИГ */}
       <div className="instruments-grid">
         {items.map(item => (
-          <div key={item.id} className="instrument-card">
+          <div key={item.id} className={`instrument-card ${favorites.includes(item.id) ? 'favorite' : ''}`}>
             <h3>{item.name}</h3>
             <span className="type">{item.type}</span>
             <p>{item.description}</p>
-            <div className="footer">
-              <button 
-                onClick={() => navigate(`/instruments/${item.id}`)}
-                className="details-btn"
-              >
-                Подробнее
+            
+            {/* 👍 ЛАЙКИ */}
+            <div className="likes-section">
+              <button onClick={(e) => handleLike(item.id, e)} className="like-btn">
+                👍 {item.likes || 0}
               </button>
-              <button 
-                onClick={(e) => handleDelete(item.id, e)}
-                className="delete-btn"
-              >
-                Удалить
+            </div>
+            
+            {/* ⭐ СРЕДНЯЯ ОЦЕНКА */}
+            <div className="rating-section">
+              <span className="stars">{renderStars(item.averageRating || 0)}</span>
+              <span className="rating-value">({item.averageRating?.toFixed(1) || 0})</span>
+              <button onClick={(e) => handleRating(item.id, e)} className="rate-btn">Оценить</button>
+            </div>
+            
+            <div className="footer">
+              <button onClick={() => navigate(`/instruments/${item.id}`)} className="details-btn">Подробнее</button>
+              <button onClick={(e) => handleDelete(item.id, e)} className="delete-btn">Удалить</button>
+              <button onClick={(e) => handleFavorite(item.id, e)} className={`favorite-btn ${favorites.includes(item.id) ? 'active' : ''}`}>
+                {favorites.includes(item.id) ? '❤️' : '🤍'}
               </button>
             </div>
           </div>
         ))}
       </div>
+      
+      {/* МОДАЛЬНОЕ ОКНО ДЛЯ ОЦЕНКИ */}
+      {ratingModal.show && (
+        <div className="modal-overlay" onClick={() => setRatingModal({ show: false, id: null })}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h3>Оцените книгу</h3>
+            <div className="rating-select">
+              {[1, 2, 3, 4, 5].map(star => (
+                <button key={star} onClick={() => setSelectedRating(star)} className={`star-btn ${selectedRating >= star ? 'active' : ''}`}>
+                  ★
+                </button>
+              ))}
+            </div>
+            <div className="modal-buttons">
+              <button onClick={submitRating} className="save-btn">Сохранить</button>
+              <button onClick={() => setRatingModal({ show: false, id: null })} className="cancel-btn">Отмена</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

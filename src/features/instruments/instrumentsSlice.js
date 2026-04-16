@@ -139,7 +139,7 @@ import {
     deleteInstrumentApi 
 } from "../../api/instrumentsApi";
 
-// Загрузка списка (READ ALL)
+//Загрузка списка
 export const fetchInstruments = createAsyncThunk(
     "instruments/fetchAll",
     async () => {
@@ -147,7 +147,7 @@ export const fetchInstruments = createAsyncThunk(
     }
 );
 
-// Загрузка одной книги (READ ONE)
+//Загрузка одного инструмента
 export const fetchInstrumentById = createAsyncThunk(
     "instruments/fetchById",
     async (id) => {
@@ -155,7 +155,7 @@ export const fetchInstrumentById = createAsyncThunk(
     }
 );
 
-// Создание книги (CREATE)
+// Cоздание
 export const createInstrument = createAsyncThunk(
     "instruments/create",
     async (instrument) => {
@@ -163,7 +163,7 @@ export const createInstrument = createAsyncThunk(
     }
 );
 
-// Обновление книги (UPDATE)
+// Обновление
 export const updateInstrument = createAsyncThunk(
     "instruments/update",
     async (instrument) => {
@@ -171,7 +171,7 @@ export const updateInstrument = createAsyncThunk(
     }
 );
 
-// Удаление книги (DELETE)
+// Удаление
 export const deleteInstrument = createAsyncThunk(
     "instruments/delete",
     async (id) => {
@@ -185,66 +185,125 @@ const instrumentsSlice = createSlice({
         items: [],
         selectedInstrument: null,
         status: "idle",
-        error: null
+        error: null,
+        
+        favorites: JSON.parse(localStorage.getItem('favorites')) || [] // сохранение в localStorage
     },
     reducers: {
         clearSelectedInstrument(state) {
             state.selectedInstrument = null;
+        },
+        // 👍 ЛАЙК (увеличение счётчика)
+        toggleLike: (state, action) => {
+            const id = action.payload;
+            const item = state.items.find(i => i.id === id);
+            if (item) {
+                item.likes = (item.likes || 0) + 1;
+            }
+            if (state.selectedInstrument?.id === id) {
+                state.selectedInstrument.likes = (state.selectedInstrument.likes || 0) + 1;
+            }
+        },
+        // ⭐ ДОБАВИТЬ/УДАЛИТЬ ИЗ ИЗБРАННОГО
+        toggleFavorite: (state, action) => {
+            const id = action.payload;
+            if (state.favorites.includes(id)) {
+                state.favorites = state.favorites.filter(favId => favId !== id);
+            } else {
+                state.favorites.push(id);
+            }
+            // Сохраняем в localStorage
+            localStorage.setItem('favorites', JSON.stringify(state.favorites));
+        },
+        // ДОБАВИТЬ ОЦЕНКУ (rating от 1 до 5)
+        addRating: (state, action) => {
+            const { id, rating } = action.payload;
+            const item = state.items.find(i => i.id === id);
+            if (item) {
+                if (!item.ratings) item.ratings = [];
+                item.ratings.push(rating);
+                // Вычисляем среднюю оценку
+                const sum = item.ratings.reduce((a, b) => a + b, 0);
+                item.averageRating = sum / item.ratings.length;
+            }
+            if (state.selectedInstrument?.id === id) {
+                if (!state.selectedInstrument.ratings) state.selectedInstrument.ratings = [];
+                state.selectedInstrument.ratings.push(rating);
+                const sum = state.selectedInstrument.ratings.reduce((a, b) => a + b, 0);
+                state.selectedInstrument.averageRating = sum / state.selectedInstrument.ratings.length;
+            }
         }
     },
     extraReducers: (builder) => {
         builder
-            // READ ALL
+            // список
             .addCase(fetchInstruments.pending, (state) => {
                 state.status = "loading";
             })
             .addCase(fetchInstruments.fulfilled, (state, action) => {
                 state.status = "succeeded";
-                state.items = action.payload;
+                // Добавляем новые поля к полученным данным
+                state.items = action.payload.map(item => ({
+                    ...item,
+                    likes: item.likes || 0,
+                    ratings: item.ratings || [],
+                    averageRating: item.averageRating || 0,
+                    isFavorite: state.favorites.includes(item.id)
+                }));
             })
             .addCase(fetchInstruments.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message;
             })
-
-            // READ ONE
+            // один элемент
             .addCase(fetchInstrumentById.pending, (state) => {
                 state.status = "loading";
             })
             .addCase(fetchInstrumentById.fulfilled, (state, action) => {
                 state.status = "succeeded";
-                state.selectedInstrument = action.payload;
+                state.selectedInstrument = {
+                    ...action.payload,
+                    likes: action.payload.likes || 0,
+                    ratings: action.payload.ratings || [],
+                    averageRating: action.payload.averageRating || 0,
+                    isFavorite: state.favorites.includes(action.payload.id)
+                };
             })
             .addCase(fetchInstrumentById.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message;
             })
-
-            // CREATE
+            // создание
             .addCase(createInstrument.fulfilled, (state, action) => {
-                state.items.push(action.payload);
+                state.items.push({
+                    ...action.payload,
+                    likes: 0,
+                    ratings: [],
+                    averageRating: 0
+                });
             })
-
-            // UPDATE
+            // обновление
             .addCase(updateInstrument.fulfilled, (state, action) => {
                 const index = state.items.findIndex(item => item.id === action.payload.id);
                 if (index !== -1) {
-                    state.items[index] = action.payload;
+                    state.items[index] = { ...state.items[index], ...action.payload };
                 }
                 if (state.selectedInstrument?.id === action.payload.id) {
-                    state.selectedInstrument = action.payload;
+                    state.selectedInstrument = { ...state.selectedInstrument, ...action.payload };
                 }
             })
-
-            // DELETE
+            // удаление
             .addCase(deleteInstrument.fulfilled, (state, action) => {
                 state.items = state.items.filter(item => item.id !== action.payload);
                 if (state.selectedInstrument?.id === action.payload) {
                     state.selectedInstrument = null;
                 }
+                // Удаляем из избранного
+                state.favorites = state.favorites.filter(id => id !== action.payload);
+                localStorage.setItem('favorites', JSON.stringify(state.favorites));
             });
     }
 });
 
-export const { clearSelectedInstrument } = instrumentsSlice.actions;
+export const { clearSelectedInstrument, toggleLike, toggleFavorite, addRating } = instrumentsSlice.actions;
 export default instrumentsSlice.reducer;
